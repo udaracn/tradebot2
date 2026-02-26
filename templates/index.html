@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTC/USD Trading Bot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+<body class="dark-theme">
+    <div class="container">
+        <header>
+            <h1>BTC/USD Trading Bot Dashboard</h1>
+            <div class="header-right">
+                <div id="task-progress" style="display: none; margin-right: 20px;">
+                    <span id="task-name">Task</span>: <span id="task-percentage">0</span>%
+                </div>
+                <div id="connection-status" class="status-indicator">Disconnected</div>
+            </div>
+        </header>
+
+        <main>
+            <section class="top-row">
+                <div class="card status-card">
+                    <h3>Bot Status</h3>
+                    <div class="status-item">
+                        <span>Status:</span> <span id="bot-running-status" class="inactive">Stopped</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Balance:</span> <span id="current-balance">$0.00</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Open Positions:</span> <span id="open-positions">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Current Price:</span> <span id="current-price">$0.00</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Max Drawdown:</span> <span id="max-drawdown">0.00%</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Sharpe Ratio:</span> <span id="sharpe-ratio">0.00</span>
+                    </div>
+                </div>
+
+                <div class="card controls-card">
+                    <h3>Controls</h3>
+                    <div class="button-group">
+                        <button id="start-btn" class="btn btn-success">Start Bot</button>
+                        <button id="stop-btn" class="btn btn-danger" disabled>Stop Bot</button>
+                    </div>
+                    <div class="manual-orders">
+                         <button id="buy-btn" class="btn btn-primary">Manual Buy</button>
+                         <button id="sell-btn" class="btn btn-warning">Manual Sell</button>
+                    </div>
+                    <div class="backtest-control">
+                        <button id="backtest-btn" class="btn btn-secondary">Run Backtest</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chart-section">
+                <div class="card chart-card">
+                    <h3>Live Price Chart</h3>
+                    <div id="price-chart"></div>
+                </div>
+            </section>
+
+            <section class="logs-section">
+                <div class="card logs-card">
+                    <h3>Trade Logs</h3>
+                    <div id="trade-logs" class="scrollable">
+                        <table id="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Side</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Logs will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

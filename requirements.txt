@@ -1,0 +1,11 @@
+flask
+flask-cors
+flask-socketio
+python-binance
+pandas
+numpy
+matplotlib
+plotly
+python-dotenv
+pytest
+tqdm
